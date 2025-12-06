@@ -1,0 +1,36 @@
+<div style="text-align:center; margin-top:20px;">
+  <h1>Rabies treatment form</h1>
+  <input type="date" [value]="admissionDate()"
+  (input)="admissionDate.set($any($event.target).value)" placeholder="Date">
+<input type="text" [value]="sourceAddress()"
+(input)="sourceAddress.set($any($event.target).value)" placeholder="Source">
+<input type="text" [value]="waterStatus()"
+(input)="waterStatus.set($any($event.target).value)" placeholder="Status">
+<input type="text" [value]="remarks()"
+(input)="remarks.set($any($event.target).value)" placeholder="Remarks">
+
+<button (click)="addPatient()">Register</button>
+<hr>
+
+<table style="margin: auto;">
+  <thead>
+    <tr>
+        <th>Date</th>
+      <th>Source</th>
+      <th>Status</th>
+      <th>Remarks</th>
+    </tr>
+  </thead>
+  <tbody>
+  <tr *ngFor="let patient of patient" style="margin-bottom:10px;">
+    <td><input [value]="patient.date" (input) ="patient.date = $any($event.target).value"></td>
+    <td><input [value]="patient.source" (input)="patient.source = $any($event.target).value"></td>
+    <td><input [value]="patient.status" (input)="patient.status = $any($event.target).value"></td>
+    <td><input [value]="patient.rem" (input)="patient.rem = $any($event.target).value"></td>
+    <td>
+      <button (click)="updatePatient(patient.id, patient.date, patient.source, patient.status, patient.rem)">Update</button>
+      <button (click)="deletePatient(patient.id)">Delete</button>
+    </td>
+  </tr>
+  </tbody>
+</table>

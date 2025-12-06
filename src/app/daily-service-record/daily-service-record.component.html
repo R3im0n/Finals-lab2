@@ -1,0 +1,49 @@
+<div style="text-align:center; margin-top:20px;">
+  <h1>Patient Registration form</h1>
+  <input type="text" [value]="patientName()"
+  (input)="patientName.set($any($event.target).value)" placeholder="Name">
+<input type="number" [value]="patientAge()"
+(input)="patientAge.set($any($event.target).value)" placeholder="Age">
+<input type="text" [value]="patientGender()"
+(input)="patientGender.set($any($event.target).value)" placeholder="Gender">
+<input type="text" [value]="sicknessDiagnosed()"
+(input)="sicknessDiagnosed.set($any($event.target).value)" placeholder="Diagnosis">
+<input type="text" [value]="treatmentProvided()"
+(input)="treatmentProvided.set($any($event.target).value)" placeholder="Treatment">
+<input type="text" [value]="attendingPhysician()"
+(input)="attendingPhysician.set($any($event.target).value)" placeholder="Physician">
+<input type="date" [value]="admissionDate()"
+(input)="admissionDate.set($any($event.target).value)" placeholder="Date">
+
+<button (click)="addPatient()">Register</button>
+<hr>
+
+<table style="margin: auto;">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Age</th>
+      <th>Gender</th>
+      <th>Diagnosis</th>
+      <th>Treatment</th>
+      <th>Physician</th>
+      <th>Date</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+  <tr *ngFor="let patient of patients" style="margin-bottom:10px;">
+    <td><input [value]="patient.name" (input)="patient.name = $any($event.target).value"></td>
+    <td><input [value]="patient.age" (input)="patient.age = $any($event.target).value"></td>
+    <td><input [value]="patient.gender" (input)="patient.gender = $any($event.target).value"></td>
+    <td><input [value]="patient.diagnose" (input)="patient.diagnose = $any($event.target).value"></td>
+    <td><input [value]="patient.treat" (input)="patient.treat = $any($event.target).value"></td>
+    <td><input [value]="patient.physi" (input)="patient.physi = $any($event.target).value"></td>
+    <td><input [value]="patient.date" (input) ="patient.date = $any($event.target).value"></td>
+    <td>
+      <button (click)="updatePatient(patient.id, patient.name, patient.age, patient.gender, patient.diagnose, patient.treat, patient.physi)">Update</button>
+      <button (click)="deletePatient(patient.id)">Delete</button>
+    </td>
+  </tr>
+  </tbody>
+</table>
